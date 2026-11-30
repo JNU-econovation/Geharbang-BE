@@ -10,7 +10,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import java.nio.file.*;
 import java.util.*;
 
-/** Durable queue: tasks become visible only after the withdrawal transaction commits. */
+/** 탈퇴·대화 삭제와 함께 저장한 작업을 커밋 후 처리한다. 공유 파일과 안전하지 않은 경로는 보존한다. */
 @Service
 @EnableScheduling
 @Slf4j
@@ -48,7 +48,12 @@ public class WithdrawalFileCleanup {
                 throw new IllegalStateException("Cannot enumerate withdrawal certificates", e);
             }
         }
-        for (String url : urls) {
+        enqueueUrls(urls);
+    }
+
+    /** 호출한 삭제 트랜잭션과 함께 확정해 롤백된 파일은 지우지 않는다. */
+    public void enqueueUrls(Collection<String> urls) {
+        for (String url : new HashSet<>(urls)) {
             if (resolve(url) != null) em.persist(new WithdrawalFileDeletion(url));
         }
     }
@@ -76,6 +81,11 @@ public class WithdrawalFileCleanup {
                 log.warn("Withdrawal file deletion will retry, task {}", task.getId());
             }
         }
+    }
+
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.REQUIRES_NEW)
+    public void cleanupAfterCommit() {
+        cleanup();
     }
 
     private boolean isReferenced(String url) {

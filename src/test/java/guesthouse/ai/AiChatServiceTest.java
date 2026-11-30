@@ -31,6 +31,40 @@ import static org.mockito.Mockito.when;
 class AiChatServiceTest {
 
     @Test
+    void deletionQueuesDistinctAttachmentsOnlyForOwnedConversation() {
+        var conversation = new AiConversation(7L, "owned", "제목", "답변", null);
+        org.springframework.test.util.ReflectionTestUtils.setField(conversation, "id", 1L);
+        when(conversationRepository.findOwnedForUpdate("owned", 7L)).thenReturn(Optional.of(conversation));
+        when(messageRepository.findAllByConversationIdOrderByIdAsc(1L)).thenReturn(List.of(
+                AiConversationMessage.user(1L, "사진", "/images/application/123_7_test.jpg"),
+                AiConversationMessage.user(1L, "사진", "/images/application/123_7_test.jpg")));
+        aiChatService.deleteConversation(7L, "owned");
+        verify(fileCleanup).enqueueUrls(List.of("/images/application/123_7_test.jpg"));
+        verify(messageRepository).deleteAllByConversationId(1L);
+        verify(conversationRepository).delete(conversation);
+        verify(events).publishEvent(any(AiChatService.FilesQueued.class));
+    }
+
+    @Test
+    void anotherUserCannotQueueFilesOrDeleteConversation() {
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> aiChatService.deleteConversation(8L, "owned"))
+                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+        org.mockito.Mockito.verifyNoInteractions(fileCleanup, messageRepository, events);
+    }
+
+    @Test
+    void conversationDeletedDuringInferenceCannotBeRecreatedOrSaveImage() {
+        var conversation = new AiConversation(7L, "deleted", "제목", "답변", null);
+        when(conversationRepository.findBySessionIdAndUserId("deleted", 7L)).thenReturn(Optional.of(conversation));
+        when(aiChatClient.chatWithImage(any(), any())).thenReturn(new AiChatGatewayResponse("deleted", "답변", "guesthouse", 1, Map.of()));
+        var image = new MockMultipartFile("image", "test.jpg", "image/jpeg", new byte[]{1});
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> aiChatService.chatWithImage(7L, new AiChatRequest("사진", "deleted"), image))
+                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+        org.mockito.Mockito.verifyNoInteractions(imageService, messageRepository);
+        org.mockito.Mockito.verify(conversationRepository, org.mockito.Mockito.never()).save(any());
+    }
+
+    @Test
     void busyImageRequestDoesNotSaveUploadOrConversation() {
         var image = new MockMultipartFile("image", "test.jpg", "image/jpeg", new byte[]{1});
         when(aiChatClient.chatWithImage(any(), any())).thenThrow(new AiBusyException());
@@ -51,6 +85,10 @@ class AiChatServiceTest {
     @Mock
     private ImageService imageService;
 
+    @Mock private guesthouse.user.service.WithdrawalFileCleanup fileCleanup;
+    @Mock private org.springframework.context.ApplicationEventPublisher events;
+    @Mock private org.springframework.transaction.support.TransactionTemplate transactions;
+
     private AiChatService aiChatService;
 
     @BeforeEach
@@ -60,8 +98,14 @@ class AiChatServiceTest {
                 conversationRepository,
                 messageRepository,
                 new ObjectMapper(),
-                imageService
+                imageService,
+                fileCleanup,
+                events,
+                transactions
         );
+        org.mockito.Mockito.lenient().when(transactions.execute(any())).thenAnswer(invocation ->
+                ((org.springframework.transaction.support.TransactionCallback<?>) invocation.getArgument(0)).doInTransaction(
+                        org.mockito.Mockito.mock(org.springframework.transaction.TransactionStatus.class)));
     }
 
     @Test
@@ -106,6 +150,7 @@ class AiChatServiceTest {
         );
         when(conversationRepository.findBySessionIdAndUserId("saved-session", 7L))
                 .thenReturn(Optional.of(conversation));
+        when(conversationRepository.findOwnedForUpdate("saved-session", 7L)).thenReturn(Optional.of(conversation));
         when(aiChatClient.chat(any())).thenReturn(new AiChatGatewayResponse(
                 "saved-session",
                 "후속 답변",
@@ -121,6 +166,7 @@ class AiChatServiceTest {
         verify(aiChatClient).chat(requestCaptor.capture());
         assertThat(requestCaptor.getValue().sessionId()).isEqualTo("saved-session");
         assertThat(requestCaptor.getValue().context()).containsEntry("activeDomain", "staff_step");
+        assertThat(requestCaptor.getValue().stateless()).isTrue();
     }
 
     @Test

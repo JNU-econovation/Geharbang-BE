@@ -17,6 +17,8 @@ AI 첨부 이미지의 MIME·파일 시그니처 검증을 수행한다.
 
 ## AI
 
+- [AiConversationFileCleanupListener](../src/main/java/guesthouse/ai/AiConversationFileCleanupListener.java) — 대화 삭제 커밋 후 첨부 파일 정리를 시도한다. 실패한 작업은 영구 큐가 재시도한다.
+
 - [AiChatClient](../src/main/java/guesthouse/ai/AiChatClient.java) — 모듈 협력 타입; 주요 메서드: `chat`, `chatWithImage`, `health`, `reset`。
 - [AiChatController](../src/main/java/guesthouse/ai/AiChatController.java) — HTTP 요청과 응답; 주요 메서드: `health`, `chat`, `chatWithImage`, `getConversations`, `getConversation`, `deleteConversation`, `reset`。
 - [AiChatService](../src/main/java/guesthouse/ai/AiChatService.java) — 모듈 협력 타입; 주요 메서드: `chat`, `chatWithImage`, `getConversations`, `getConversation`, `deleteConversation`。

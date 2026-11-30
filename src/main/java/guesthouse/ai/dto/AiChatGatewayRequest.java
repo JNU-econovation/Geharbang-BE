@@ -8,6 +8,10 @@ import java.util.Map;
 public record AiChatGatewayRequest(
         String message,
         String sessionId,
-        Map<String, Object> context
+        Map<String, Object> context,
+        boolean stateless
 ) {
+    public AiChatGatewayRequest(String message, String sessionId, Map<String, Object> context) {
+        this(message, sessionId, context, false);
+    }
 }

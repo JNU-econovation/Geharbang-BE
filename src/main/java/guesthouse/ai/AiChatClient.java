@@ -37,11 +37,17 @@ public class AiChatClient {
     @Value("${geharbang-ai.base-url:http://localhost:8001}")
     private String aiBaseUrl;
 
+    @Value("${ai.data-key:}")
+    private String aiDataKey;
+
     public AiChatGatewayResponse chat(AiChatGatewayRequest request) {
         return call(() -> webClientBuilder.baseUrl(aiBaseUrl)
                 .build()
                 .post()
                 .uri("/chat")
+                .headers(headers -> {
+                    if (request.stateless()) headers.set("X-AI-Data-Key", aiDataKey);
+                })
                 .bodyValue(request)
                 .retrieve()
                 .bodyToMono(AiChatGatewayResponse.class)
@@ -54,6 +60,7 @@ public class AiChatClient {
     ) {
         MultipartBodyBuilder body = new MultipartBodyBuilder();
         body.part("message", request.message());
+        body.part("stateless", String.valueOf(request.stateless()));
         if (request.sessionId() != null) {
             body.part("sessionId", request.sessionId());
         }
@@ -68,6 +75,9 @@ public class AiChatClient {
                 .build()
                 .post()
                 .uri("/chat/image")
+                .headers(headers -> {
+                    if (request.stateless()) headers.set("X-AI-Data-Key", aiDataKey);
+                })
                 .contentType(MediaType.MULTIPART_FORM_DATA)
                 .body(BodyInserters.fromMultipartData(body.build()))
                 .retrieve()

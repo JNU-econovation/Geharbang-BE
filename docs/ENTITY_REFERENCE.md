@@ -386,6 +386,8 @@ Java 엔티티에서 확인한 필드 목록이다. 컬럼명이 아니라 Java 
 
 [소스](../src/main/java/guesthouse/user/service/WithdrawalFileDeletion.java) · 테이블: `withdrawal_file_deletion`
 
+회원 탈퇴와 AI 대화 삭제에서 공유하는 파일 정리 큐다. 관련 DB 삭제가 커밋된 뒤 파일을 정리하고 완료된 작업을 제거한다.
+
 | 속성 | Java 타입 |
 |---|---|
 | `id` | `Long` |

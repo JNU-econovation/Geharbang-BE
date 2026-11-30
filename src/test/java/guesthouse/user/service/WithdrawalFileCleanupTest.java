@@ -10,6 +10,16 @@ import jakarta.persistence.EntityManager;
 class WithdrawalFileCleanupTest {
     @TempDir Path root;
     @Test
+    void queuesDistinctLocalUrlsAndIgnoresExternalOrUnsafePaths() {
+        var em = mock(EntityManager.class);
+        var service = new WithdrawalFileCleanup(em, root.toString(), root.toString());
+        service.enqueueUrls(java.util.Arrays.asList("/images/application/123_7_photo.jpg",
+                "/images/application/123_7_photo.jpg", "https://example.com/image.jpg", "/images/application/../secret", null));
+        var captor = org.mockito.ArgumentCaptor.forClass(WithdrawalFileDeletion.class);
+        verify(em).persist(captor.capture());
+        assertThat(captor.getValue().getUrl()).isEqualTo("/images/application/123_7_photo.jpg");
+    }
+    @Test
     @SuppressWarnings("unchecked")
     void deletesQueuedFileButPreservesSymlinkTargetAndUnrelatedFiles() throws Exception {
         var em = mock(EntityManager.class);

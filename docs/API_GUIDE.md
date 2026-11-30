@@ -66,7 +66,14 @@ curl 'https://geharbang.org/api/v1/ai/chat' \
 
 로그인 JWT를 첨부한 대화만 DB에 저장된다. `GET /api/v1/ai/conversations`로 목록을,
 `GET /api/v1/ai/conversations/{sessionId}`로 본인 대화를 복원한다.
-`DELETE /api/v1/ai/conversations/{sessionId}`는 DB 대화 삭제이며 RAG 메모리 초기화와 구분한다.
+로그인 질문은 백엔드가 소유권을 확인한 DB 문맥을 매번 전달하며 RAG 메모리에 저장하지 않는다.
+익명 질문은 별도 메모리 문맥을 사용하므로 같은 세션 ID를 보내도 로그인 문맥을 읽거나 덮어쓸 수 없다.
+
+`DELETE /api/v1/ai/conversations/{sessionId}`는 대화·메시지 삭제와 첨부 파일 삭제 작업을 함께 커밋한다.
+커밋 후 파일 정리를 즉시 시도하며, 파일 오류가 나면 영구 큐에 남겨 기본 60초 주기로 재시도한다.
+다른 기록이 참조하는 파일과 외부 URL·안전하지 않은 경로는 삭제하지 않는다. DB 삭제가 롤백되면 파일도 보존한다.
+삭제 도중 실행 중이던 후속 질문은 저장 직전에 대화가 사라졌는지 확인하며, 삭제된 대화를 다시 만들지 않는다.
+로그인 문맥은 AI 메모리에 남지 않는다. `DELETE /api/v1/ai/chat/{sessionId}`는 익명 메모리 초기화 API다.
 
 AI 채팅은 추론 대기 5초를 초과하면 `503`, `Retry-After: 5`와 함께 다음 본문을 반환한다.
 텍스트·이미지 질문 모두 같은 형식이며, 이 경우 대화와 업로드 파일을 저장하지 않는다.

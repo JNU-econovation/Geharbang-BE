@@ -103,7 +103,7 @@ public class AiChatController {
     }
 
     @DeleteMapping("/conversations/{sessionId}")
-    @io.swagger.v3.oas.annotations.Operation(summary = "내 AI 대화 삭제", description = "본인 소유 대화와 메시지를 삭제합니다. 성공 시 204입니다.")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 AI 대화 삭제", description = "본인 소유 대화·메시지를 삭제하고 첨부 파일 정리를 등록합니다. 커밋 후 즉시 파일 정리를 시도하며 실패 시 기본 60초 주기로 재시도합니다. 다른 기록이 참조하는 파일은 보존합니다. 로그인 문맥은 AI 메모리에 보관하지 않습니다. 성공 시 204입니다.")
     public ResponseEntity<Void> deleteConversation(
             @UserId Long userId,
             @PathVariable String sessionId

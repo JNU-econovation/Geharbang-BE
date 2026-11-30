@@ -19,6 +19,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.context.ApplicationEventPublisher;
+import guesthouse.user.service.WithdrawalFileCleanup;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -27,7 +30,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * AI 채팅의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ * 로그인 문맥을 소유자별 DB에서 복원하고 질문·답변을 함께 저장한다. 대화 삭제와 첨부 파일 삭제 작업도 한 트랜잭션으로 묶는다.
  */
 @Service
 @RequiredArgsConstructor
@@ -43,6 +46,9 @@ public class AiChatService {
     private final AiConversationMessageRepository messageRepository;
     private final ObjectMapper objectMapper;
     private final ImageService imageService;
+    private final WithdrawalFileCleanup fileCleanup;
+    private final ApplicationEventPublisher events;
+    private final TransactionTemplate transactions;
 
     public AiChatResponse chat(Long userId, AiChatRequest request) {
         return executeChat(userId, request, null, aiChatClient::chat);
@@ -91,9 +97,19 @@ public class AiChatService {
         AiChatGatewayResponse aiResponse = gatewayCall.execute(new AiChatGatewayRequest(
                 request.message(),
                 savedConversation.map(AiConversation::getSessionId).orElse(null),
-                savedConversation.map(this::readContext).orElse(null)
+                savedConversation.map(this::readContext).orElse(null),
+                true
         ));
 
+        // 추론하는 동안 DB 잠금을 유지하지 않는다. 저장 직전에 다시 잠가 삭제와 경합을 막는다.
+        return transactions.execute(status -> saveReply(userId, request, image, savedConversation, aiResponse));
+    }
+
+    private AiChatResponse saveReply(Long userId, AiChatRequest request, MultipartFile image,
+                                     Optional<AiConversation> previous, AiChatGatewayResponse aiResponse) {
+        Optional<AiConversation> savedConversation = previous.map(conversation ->
+                conversationRepository.findOwnedForUpdate(conversation.getSessionId(), userId)
+                        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "삭제된 AI 대화입니다.")));
         AiConversation conversation = savedConversation.orElseGet(() -> new AiConversation(
                 userId,
                 aiResponse.sessionId(),
@@ -151,10 +167,17 @@ public class AiChatService {
 
     @Transactional
     public void deleteConversation(Long userId, String sessionId) {
-        AiConversation conversation = getOwnedConversation(userId, sessionId);
+        AiConversation conversation = conversationRepository.findOwnedForUpdate(sessionId, userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "AI 대화 기록을 찾을 수 없습니다."));
+        List<String> imageUrls = messageRepository.findAllByConversationIdOrderByIdAsc(conversation.getId())
+                .stream().map(AiConversationMessage::getImageUrl).filter(java.util.Objects::nonNull).distinct().toList();
+        fileCleanup.enqueueUrls(imageUrls);
         messageRepository.deleteAllByConversationId(conversation.getId());
         conversationRepository.delete(conversation);
+        if (!imageUrls.isEmpty()) events.publishEvent(new FilesQueued());
     }
+
+    public record FilesQueued() {}
 
     private AiConversation getOwnedConversation(Long userId, String sessionId) {
         return conversationRepository.findBySessionIdAndUserId(sessionId, userId)
