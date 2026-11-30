@@ -14,6 +14,9 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
+/**
+ * 게하르방 access token과 refresh token을 발급·검증한다. AT와 RT subject를 구분하고 JWT의 userId를 회원 식별자로 사용한다.
+ */
 @Service
 public final class TokenProcessor {
 

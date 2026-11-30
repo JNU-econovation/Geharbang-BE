@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.Map;
 
+/**
+ * 알림 조회·전달에 필요한 값을 묶는다.
+ */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ExpoPushTicket(
         String status,

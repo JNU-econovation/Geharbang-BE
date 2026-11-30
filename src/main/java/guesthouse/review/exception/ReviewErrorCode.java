@@ -2,6 +2,9 @@ package guesthouse.review.exception;
 
 import guesthouse.common.exception.ErrorCode;
 
+/**
+ * 리뷰 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 public enum ReviewErrorCode implements ErrorCode {
 
     NOT_FOUND("리뷰가 존재하지 않습니다.", 404),

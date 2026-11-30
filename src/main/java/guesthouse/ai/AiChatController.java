@@ -27,6 +27,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * 텍스트·이미지 질문과 로그인 회원의 대화 조회·삭제 API를 제공한다. 이미지 질문은 크기와 MIME, 실제 파일 시그니처를 검사한다.
+ */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/ai")
@@ -47,11 +50,13 @@ public class AiChatController {
     private final AiChatService aiChatService;
 
     @GetMapping("/health")
+    @io.swagger.v3.oas.annotations.Operation(summary = "AI 서버 상태 확인")
     public ResponseEntity<Map<String, Object>> health() {
         return ResponseEntity.ok(aiChatClient.health());
     }
 
     @PostMapping("/chat")
+    @io.swagger.v3.oas.annotations.Operation(summary = "AI 텍스트 질문", description = "예: 애월에서 1박 3만원 이하인 조용한 숙소 추천해줘. 첫 질문은 sessionId를 생략하고 후속 질문에는 이전 응답의 sessionId를 전달합니다. 로그인 대화만 DB에 저장합니다.")
     public ResponseEntity<AiChatResponse> chat(
             @UserId(required = false) Long userId,
             @Valid @RequestBody AiChatRequest request
@@ -60,6 +65,7 @@ public class AiChatController {
     }
 
     @PostMapping(value = "/chat/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @io.swagger.v3.oas.annotations.Operation(summary = "AI 이미지 질문", description = "multipart/form-data로 image와 message를 전송합니다. 이미지 최대 5MB, JPEG·PNG·WebP·HEIC/HEIF를 허용하며 MIME과 파일 내용을 검사합니다.")
     public ResponseEntity<AiChatResponse> chatWithImage(
             @UserId(required = false) Long userId,
             @RequestPart("message") String message,
@@ -78,11 +84,13 @@ public class AiChatController {
     }
 
     @GetMapping("/conversations")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 AI 대화 목록 조회")
     public ResponseEntity<List<AiConversationSummary>> getConversations(@UserId Long userId) {
         return ResponseEntity.ok(aiChatService.getConversations(userId));
     }
 
     @GetMapping("/conversations/{sessionId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 AI 대화 복원")
     public ResponseEntity<AiConversationDetailResponse> getConversation(
             @UserId Long userId,
             @PathVariable String sessionId
@@ -91,6 +99,7 @@ public class AiChatController {
     }
 
     @DeleteMapping("/conversations/{sessionId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 AI 대화 삭제", description = "본인 소유 대화와 메시지를 삭제합니다. 성공 시 204입니다.")
     public ResponseEntity<Void> deleteConversation(
             @UserId Long userId,
             @PathVariable String sessionId
@@ -100,6 +109,7 @@ public class AiChatController {
     }
 
     @DeleteMapping("/chat/{sessionId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "AI 메모리 대화 초기화", description = "RAG 메모리 대화 상태를 초기화합니다. DB 대화 기록 삭제는 별도 API입니다. 성공 시 204입니다.")
     public ResponseEntity<Void> reset(@PathVariable String sessionId) {
         aiChatClient.reset(sessionId);
         return ResponseEntity.noContent().build();

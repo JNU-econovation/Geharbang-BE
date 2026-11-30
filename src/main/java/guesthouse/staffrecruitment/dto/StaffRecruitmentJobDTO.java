@@ -7,6 +7,9 @@ import lombok.Builder;
 
 import java.time.LocalTime;
 
+/**
+ * 공고 업무 조회·전달에 필요한 값을 묶는다.
+ */
 @Builder
 public record StaffRecruitmentJobDTO(
         Long id,

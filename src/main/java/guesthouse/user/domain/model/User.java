@@ -9,6 +9,9 @@ import lombok.Getter;
 
 import java.time.LocalDate;
 
+/**
+ * 회원의 개인 정보와 프로필 이미지, 서비스 권한을 저장한다. 사장님 인증 여부는 이 role이 아니라 승인된 Certificate로 판단한다.
+ */
 @Entity
 @Getter
 @Table(name = "uuser")

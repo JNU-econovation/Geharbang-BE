@@ -38,6 +38,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 스텝 공고의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class StaffRecruitmentService {

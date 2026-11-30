@@ -8,6 +8,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+/**
+ * 숙소 처리에 사용하는 GuestHouseReviewAnalysisListener.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

@@ -25,6 +25,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+/**
+ * 사장님 인증의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

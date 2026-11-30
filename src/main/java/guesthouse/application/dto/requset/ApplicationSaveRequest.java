@@ -9,6 +9,9 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * 지원서 요청에 전달할 값을 묶는다.
+ */
 public record ApplicationSaveRequest(
         @NotBlank
         String name,

@@ -7,6 +7,9 @@ import lombok.Builder;
 
 import java.time.LocalDate;
 
+/**
+ * 사장님 인증 조회·전달에 필요한 값을 묶는다.
+ */
 @Builder
 public record CertificateDTO(
         Long id,

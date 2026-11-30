@@ -18,6 +18,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * 스텝 공고 응답으로 내려줄 값을 묶는다.
+ */
 @Builder
 public record StaffRecruitmentDetailsResponse(
         List<String> representativeImages,

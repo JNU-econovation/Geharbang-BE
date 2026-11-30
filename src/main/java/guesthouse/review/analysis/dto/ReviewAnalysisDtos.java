@@ -5,6 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 리뷰 조회·전달에 필요한 값을 묶는다.
+ */
 public class ReviewAnalysisDtos {
 
     public record ReviewAiReviewRequest(

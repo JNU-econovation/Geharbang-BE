@@ -6,6 +6,9 @@ import guesthouse.staffrecruitment.dto.request.StaffRecruitmentCreateRequest;
 
 import java.util.List;
 
+/**
+ * 공고 업무 데이터를 다른 계층의 입력·응답 형태로 변환한다.
+ */
 public final class StaffRecruitmentJobMapper {
     private static final Integer SEVEN_DAYS = 7;
 

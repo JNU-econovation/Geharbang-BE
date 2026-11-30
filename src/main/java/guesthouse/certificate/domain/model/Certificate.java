@@ -11,6 +11,9 @@ import lombok.NoArgsConstructor;
 
 import static guesthouse.certificate.service.CertificateService.URL_PREFIX;
 
+/**
+ * 사장님 인증 신청 정보와 업로드 서류 URL, 심사 상태를 저장한다. 신청만으로 회원 role을 변경하지 않는다.
+ */
 @Getter
 @Entity
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

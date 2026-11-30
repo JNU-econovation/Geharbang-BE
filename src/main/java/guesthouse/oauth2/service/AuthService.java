@@ -11,6 +11,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * 소셜 계정을 조회하거나 새 회원을 만든 뒤 게하르방 JWT를 발급한다. Apple 로그인에서는 refresh token을 암호화해 같은 트랜잭션에 저장한다.
+ */
 @RequiredArgsConstructor
 @Service
 public class AuthService {

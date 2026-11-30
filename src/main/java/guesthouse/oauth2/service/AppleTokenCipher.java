@@ -10,6 +10,9 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
+/**
+ * Apple refresh token을 AES-256-GCM으로 암호화한다. 매 암호화에 새로운 nonce를 사용하며 키가 없거나 복호화 검증에 실패하면 처리를 중단한다.
+ */
 @Component
 public class AppleTokenCipher {
     private final String key;

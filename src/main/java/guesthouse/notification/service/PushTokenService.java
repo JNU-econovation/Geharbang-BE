@@ -6,6 +6,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * 푸시 토큰의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class PushTokenService {

@@ -6,6 +6,9 @@ import guesthouse.application.exception.StyleNotMatchedException;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+/**
+ * 지원서에서 사용하는 값과 허용 상태를 정의한다.
+ */
 @AllArgsConstructor
 @Getter
 public enum Style {

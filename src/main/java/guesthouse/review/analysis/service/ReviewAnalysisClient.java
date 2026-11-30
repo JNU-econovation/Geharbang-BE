@@ -18,6 +18,9 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 리뷰 처리에 사용하는 ReviewAnalysisClient.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

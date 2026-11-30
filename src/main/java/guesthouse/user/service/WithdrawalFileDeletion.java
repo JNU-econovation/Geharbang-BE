@@ -2,6 +2,9 @@ package guesthouse.user.service;
 
 import jakarta.persistence.*;
 
+/**
+ * 탈퇴가 커밋된 뒤 삭제할 파일 URL을 보관한다. 파일 삭제가 끝나면 큐 레코드도 제거한다.
+ */
 @Entity
 @Table(name = "withdrawal_file_deletion")
 public class WithdrawalFileDeletion {

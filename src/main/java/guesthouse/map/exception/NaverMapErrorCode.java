@@ -2,6 +2,9 @@ package guesthouse.map.exception;
 
 import guesthouse.common.exception.ErrorCode;
 
+/**
+ * 지도 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 public enum NaverMapErrorCode implements ErrorCode {
 
     NAVER_MAP_CONFIG_MISSING("네이버 지도 API 설정이 누락되었습니다.", 500),

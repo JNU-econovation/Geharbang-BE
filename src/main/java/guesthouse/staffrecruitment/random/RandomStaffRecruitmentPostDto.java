@@ -5,6 +5,9 @@ import lombok.Builder;
 
 import java.util.List;
 
+/**
+ * 스텝 공고 조회·전달에 필요한 값을 묶는다.
+ */
 @Builder
 public record RandomStaffRecruitmentPostDto(
         Long id,

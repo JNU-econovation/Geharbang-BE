@@ -27,6 +27,9 @@ import static guesthouse.map.exception.NaverMapErrorCode.NAVER_MAP_API_FAILED;
 import static guesthouse.map.exception.NaverMapErrorCode.NAVER_MAP_CONFIG_MISSING;
 import static guesthouse.map.exception.NaverMapErrorCode.NAVER_MAP_RESPONSE_INVALID;
 
+/**
+ * 지도의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class NaverMapService {

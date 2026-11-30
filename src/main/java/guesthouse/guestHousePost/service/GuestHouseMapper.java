@@ -13,6 +13,9 @@ import org.locationtech.jts.geom.PrecisionModel;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * 숙소 데이터를 다른 계층의 입력·응답 형태로 변환한다.
+ */
 @UtilityClass
 public class GuestHouseMapper {
 

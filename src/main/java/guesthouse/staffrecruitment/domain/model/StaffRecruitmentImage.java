@@ -5,6 +5,9 @@ import guesthouse.staffrecruitment.domain.vo.StaffRecruitmentImageType;
 import jakarta.persistence.*;
 import lombok.*;
 
+/**
+ * 스텝 공고 데이터를 저장하는 엔티티. 식별자와 저장 컬럼은 아래 매핑에 정의되어 있다.
+ */
 @Builder
 @Getter
 @Entity

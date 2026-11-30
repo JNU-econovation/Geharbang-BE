@@ -15,6 +15,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Apple 연결을 먼저 해제하고 회원의 게시글·지원서·대화·인증 정보를 삭제한다. 파일 삭제 작업도 함께 저장하되 실제 파일은 DB 커밋 뒤에 정리한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class AccountWithdrawalService {

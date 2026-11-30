@@ -20,6 +20,9 @@ import static guesthouse.staffrecruitment.domain.vo.SortType.*;
 import static guesthouse.wish.domain.model.QWish.wish;
 
 
+/**
+ * 스텝 공고 데이터를 조회하고 저장한다. 쿼리별 조건은 아래 메서드 선언을 참고한다.
+ */
 @RequiredArgsConstructor
 public class StaffRecruitmentRepositoryImpl implements StaffRecruitmentCustomRepository {
 

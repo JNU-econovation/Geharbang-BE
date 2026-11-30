@@ -8,6 +8,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 지원서 조회·전달에 필요한 값을 묶는다.
+ */
 public record SubmittedApplicationDto(
         Long applicationRecordId,
         String name,

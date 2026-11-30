@@ -30,6 +30,9 @@ import java.security.MessageDigest;
 
 import java.util.List;
 
+/**
+ * 숙소 게시글 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RequestMapping("/api/v1/guest-houses")
 @RestController
 @RequiredArgsConstructor
@@ -51,6 +54,7 @@ public class GuestHousePostController {
     }
 
     @GetMapping("/internal/ai-data/{id}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "AI 동기화용 단건 조회")
     public ResponseEntity<GuestHouseAiDataResponse.Item> getAiDataItem(
             @PathVariable Long id,
             @RequestHeader("X-AI-Data-Key") String requestKey
@@ -69,6 +73,7 @@ public class GuestHousePostController {
     }
 
     @GetMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "게스트하우스 목록 검색", description = "지역·가격·객실·파티 조건으로 검색합니다. pageNumber는 0부터 시작하며 페이지당 10개입니다.")
     public ResponseEntity<GuestHousePostsResponse> getPosts(
             @RequestParam(defaultValue = "최신순") SortType sort,
             @RequestParam(required = false) List<Region> region,
@@ -96,6 +101,7 @@ public class GuestHousePostController {
     }
 
     @GetMapping("/recommendation")
+    @io.swagger.v3.oas.annotations.Operation(summary = "지역별 추천 조회")
     public ResponseEntity<RandomGuestHousePostsResponse> random(@RequestParam Region region) {
         RandomGuestHousePostsResponse response = guestHousePostService.getRandomGuestHousePosts(region);
         return ResponseEntity.ok(response);
@@ -111,6 +117,7 @@ public class GuestHousePostController {
     }
 
     @PostMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "게스트하우스 등록")
     public ResponseEntity<GuestHouseCreateResponse> createGuestHousePost(
             @RequestBody @Valid GuestHouseCreateRequest request,
             @UserId Long userId
@@ -120,6 +127,7 @@ public class GuestHousePostController {
     }
 
     @GetMapping("/{guestHousePostId}/details")
+    @io.swagger.v3.oas.annotations.Operation(summary = "게스트하우스 상세 조회")
     public ResponseEntity<GuestHousePostDetailsResponse> getGuestHousePostDetails(
             @PathVariable Long guestHousePostId,
             @UserId(required = false) Long userId
@@ -130,6 +138,7 @@ public class GuestHousePostController {
     }
 
     @GetMapping("/owner")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 게스트하우스 목록 조회")
     public ResponseEntity<OwnerGuestHousePostsResponse> getOwnGuestHousePosts(@UserId Long userId) {
         OwnerGuestHousePostsResponse response = guestHousePostService.getOwnGuestHousePosts(userId);
         return ResponseEntity.ok(response);
@@ -158,6 +167,7 @@ public class GuestHousePostController {
     }
 
     @DeleteMapping("/{id}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 게스트하우스 삭제")
     public ResponseEntity<Void> deleteGuestHousePost(
             @UserId Long userId,
             @PathVariable("id") Long guestHousePostId

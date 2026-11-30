@@ -6,6 +6,9 @@ import guesthouse.notification.domain.vo.NotificationType;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 알림 요청에 전달할 값을 묶는다.
+ */
 public record ExpoPushMessageRequest(
         String to,
         String title,

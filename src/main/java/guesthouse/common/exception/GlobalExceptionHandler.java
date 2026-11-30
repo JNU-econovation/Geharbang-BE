@@ -11,6 +11,9 @@ import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 
+/**
+ * 서버 공통 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {

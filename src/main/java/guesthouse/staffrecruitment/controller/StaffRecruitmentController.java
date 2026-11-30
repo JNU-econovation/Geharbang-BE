@@ -23,6 +23,9 @@ import java.security.MessageDigest;
 
 import java.util.List;
 
+/**
+ * 스텝 공고 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RestController
 @RequestMapping("/api/v1/staff-recruitment")
 @RequiredArgsConstructor
@@ -44,6 +47,7 @@ public class StaffRecruitmentController {
     }
 
     @GetMapping("/internal/ai-data/{id}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "AI 동기화용 단건 조회")
     public ResponseEntity<StaffRecruitmentAiDataResponse.Item> getAiDataItem(
             @PathVariable Long id,
             @RequestHeader("X-AI-Data-Key") String requestKey
@@ -62,6 +66,7 @@ public class StaffRecruitmentController {
     }
 
     @GetMapping("/{id}/details")
+    @io.swagger.v3.oas.annotations.Operation(summary = "상세 정보 조회")
     public ResponseEntity<StaffRecruitmentDetailsResponse> getDetails(
             @PathVariable Long id,
             @UserId(required = false) Long userId
@@ -71,6 +76,7 @@ public class StaffRecruitmentController {
     }
 
     @GetMapping("/{id}/questions")
+    @io.swagger.v3.oas.annotations.Operation(summary = "스텝 공고 질문 조회")
     public ResponseEntity<QuestionResponse> getQuestions(
             @UserId Long userId,
             @PathVariable Long id
@@ -80,6 +86,7 @@ public class StaffRecruitmentController {
     }
 
     @GetMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "스텝 공고 목록 검색", description = "지역·근무 조건 등으로 검색합니다. pageNumber는 0부터 시작하며 페이지당 10개입니다.")
     public ResponseEntity<StaffRecruitmentPostsResponse> getRecruitments(
             @RequestParam(defaultValue = "최신순") SortType sort,
             @RequestParam(required = false) String keyword,
@@ -102,6 +109,7 @@ public class StaffRecruitmentController {
     }
 
     @GetMapping("/recommendation")
+    @io.swagger.v3.oas.annotations.Operation(summary = "지역별 추천 조회")
     public ResponseEntity<RandomStaffRecruitmentPostsResponse> random(@RequestParam Region region) {
         RandomStaffRecruitmentPostsResponse response = staffRecruitmentService.getRandomStaffRecruitments(region);
         return ResponseEntity.ok(response);
@@ -117,6 +125,7 @@ public class StaffRecruitmentController {
     }
 
     @PostMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "스텝 공고 등록")
     public ResponseEntity<StaffRecruitmentIdResponse> createStaffRecruitment(
             @UserId Long userId,
             @RequestBody @Valid StaffRecruitmentCreateRequest request
@@ -126,6 +135,7 @@ public class StaffRecruitmentController {
     }
 
     @GetMapping("/owner")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 스텝 공고 목록 조회")
     public ResponseEntity<OwnerStaffRecruitmentPostsResponse> getOwnStaffRecruitmentPosts(@UserId Long userId) {
         OwnerStaffRecruitmentPostsResponse response = staffRecruitmentService.getOwnStaffRecruitmentPosts(userId);
         return ResponseEntity.ok(response);
@@ -154,6 +164,7 @@ public class StaffRecruitmentController {
     }
 
     @DeleteMapping("/{id}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 스텝 공고 삭제")
     public ResponseEntity<Void> deleteStaffRecruitment(
             @UserId Long userId,
             @PathVariable("id") Long staffRecruitmentId

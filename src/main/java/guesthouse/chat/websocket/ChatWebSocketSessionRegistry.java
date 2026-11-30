@@ -14,6 +14,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * 채팅 처리에 사용하는 ChatWebSocketSessionRegistry.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

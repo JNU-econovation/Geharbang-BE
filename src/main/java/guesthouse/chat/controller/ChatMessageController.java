@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * 채팅 메시지 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/chats/rooms/{roomId}/messages")
@@ -24,6 +27,7 @@ public class ChatMessageController {
     private final ChatService chatService;
 
     @GetMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "채팅 메시지 목록 조회")
     public ResponseEntity<ChatMessagesResponse> getMessages(
             @UserId Long userId,
             @PathVariable Long roomId,
@@ -33,6 +37,7 @@ public class ChatMessageController {
     }
 
     @PostMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "채팅 메시지 전송")
     public ResponseEntity<ChatMessageDto> sendMessage(
             @UserId Long userId,
             @PathVariable Long roomId,

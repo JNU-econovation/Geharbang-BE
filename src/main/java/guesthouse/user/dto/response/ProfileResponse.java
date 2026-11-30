@@ -4,6 +4,9 @@ import guesthouse.user.dto.ProfileDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 
+/**
+ * 회원 응답으로 내려줄 값을 묶는다.
+ */
 @Builder
 public record ProfileResponse(
         String name,

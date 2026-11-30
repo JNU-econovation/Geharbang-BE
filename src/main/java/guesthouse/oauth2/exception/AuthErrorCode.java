@@ -2,6 +2,9 @@ package guesthouse.oauth2.exception;
 
 import guesthouse.common.exception.ErrorCode;
 
+/**
+ * 소셜 인증 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 public enum AuthErrorCode implements ErrorCode {
 
     LOGIN_REQUIRED("로그인이 필요합니다."),

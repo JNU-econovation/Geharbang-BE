@@ -2,6 +2,9 @@ package guesthouse.chat.exception;
 
 import guesthouse.common.exception.ErrorCode;
 
+/**
+ * 채팅 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 public enum ChatErrorCode implements ErrorCode {
 
     ROOM_NOT_FOUND("채팅방이 존재하지 않습니다.", 404),

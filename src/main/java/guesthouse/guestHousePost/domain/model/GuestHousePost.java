@@ -11,6 +11,9 @@ import org.locationtech.jts.geom.Point;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * 사장님이 등록한 숙소의 기본 정보와 운영 상태를 저장한다. 객실·파티·이미지는 숙소 ID로 연결된 별도 레코드에서 관리한다.
+ */
 @Entity
 @Getter
 @Builder

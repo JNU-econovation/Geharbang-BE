@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * 공고 지원 내역 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RequestMapping("/api/v1/application-records")
 @RestController
 @RequiredArgsConstructor
@@ -21,6 +24,7 @@ public class ApplicationRecordController {
     private final ApplicationRecordService applicationRecordService;
 
     @GetMapping("/{id}/all")
+    @io.swagger.v3.oas.annotations.Operation(summary = "공고 지원자 목록 조회")
     public ResponseEntity<SubmittedApplicationsResponse> getApplicationRecords(
             @UserId Long userId,
             @PathVariable("id") Long staffRecruitmentId
@@ -31,6 +35,7 @@ public class ApplicationRecordController {
 
 
     @GetMapping("/{recordId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "제출된 지원서 조회")
     public ResponseEntity<ApplicationRecordResponse> getApplicationRecord(
             @UserId Long userId,
             @PathVariable("recordId") Long applicationRecordId
@@ -40,6 +45,7 @@ public class ApplicationRecordController {
     }
 
     @GetMapping("/questions/{recordId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "공고 질문 답변 조회")
     public ResponseEntity<ApplicationRecordQuestionsResponse> getApplicationRecordQuestions(
             @UserId Long userId,
             @PathVariable("recordId") Long applicationRecordId
@@ -49,6 +55,7 @@ public class ApplicationRecordController {
     }
 
     @PostMapping("/{recordId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "지원자 승인")
     public ResponseEntity<Void> approveApplicationRecord(
             @UserId Long userId,
             @PathVariable("recordId") Long applicationRecordId
@@ -58,6 +65,7 @@ public class ApplicationRecordController {
     }
 
     @GetMapping("/my")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 공고 지원 내역 조회")
     public ResponseEntity<MyApplicationRecordsResponse> getMyApplicationRecords(
             @RequestParam Boolean onlyAccepted,
             @RequestParam int pageNumber,

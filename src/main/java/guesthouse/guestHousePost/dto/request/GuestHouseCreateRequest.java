@@ -12,6 +12,9 @@ import java.util.List;
 import java.util.Set;
 
 
+/**
+ * 숙소 요청에 전달할 값을 묶는다.
+ */
 @Schema(name = "GuestHouseCreateRequest")
 public record GuestHouseCreateRequest (
 

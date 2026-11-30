@@ -4,6 +4,9 @@ import guesthouse.ai.domain.AiConversationMessage;
 
 import java.time.LocalDateTime;
 
+/**
+ * AI 대화 응답으로 내려줄 값을 묶는다.
+ */
 public record AiConversationMessageResponse(
         Long id,
         String role,

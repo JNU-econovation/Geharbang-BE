@@ -16,6 +16,9 @@ import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.method.support.ModelAndViewContainer;
 
+/**
+ * Authorization의 Bearer 토큰을 검증하고 실제 회원이 존재하는지 확인한다. 선택 인증 인자에 토큰이 없으면 null을 반환한다.
+ */
 @Component
 @RequiredArgsConstructor
 public class UserIdResolver implements HandlerMethodArgumentResolver {

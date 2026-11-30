@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * 지원서 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RequestMapping("/api/v1/application")
 @RestController
 @RequiredArgsConstructor
@@ -26,6 +29,7 @@ public class ApplicationController {
     private final ApplicationRecordService applicationRecordService;
 
     @PostMapping
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 지원서 저장")
     public ResponseEntity<ApplicationSaveResponse> saveApplication(
             @RequestBody @Valid ApplicationSaveRequest applicationSaveRequest,
             @UserId Long userId
@@ -35,6 +39,7 @@ public class ApplicationController {
     }
 
     @PostMapping("/staff-recruitment/{recruitmentId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "스텝 공고 지원")
     public ResponseEntity<Void> applyForStaffRecruitment(
             @RequestBody ApplicationApplyRequest applicationApplyRequest,
             @PathVariable Long recruitmentId,
@@ -46,6 +51,7 @@ public class ApplicationController {
     }
   
     @GetMapping("/my/exist")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 지원서 작성 여부 확인")
     public ResponseEntity<ApplicationExistenceResponse> hasApplication(
             @UserId Long userId
     ) {
@@ -54,6 +60,7 @@ public class ApplicationController {
     }
 
     @GetMapping("/my")
+    @io.swagger.v3.oas.annotations.Operation(summary = "내 지원서 조회")
     public ResponseEntity<MyApplicationResponse> getMyApplication(
             @UserId Long userId
     ) {

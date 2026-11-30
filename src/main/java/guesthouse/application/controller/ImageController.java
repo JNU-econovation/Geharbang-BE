@@ -13,6 +13,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+/**
+ * 지원서 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RestController
 @RequiredArgsConstructor
 public class ImageController {
@@ -20,6 +23,7 @@ public class ImageController {
     private final ImageService imageService;
 
     @PostMapping("/api/v1/application/images")
+    @io.swagger.v3.oas.annotations.Operation(summary = "이미지 한 장 업로드", description = "multipart의 image 파일을 전송한 뒤 반환된 imageUrl을 지원서·프로필·게시글에 사용합니다.")
     public ResponseEntity<ApplicationImageSaveResponse> saveApplicationImage(
             @RequestParam MultipartFile image,
             @UserId Long userId
@@ -29,6 +33,7 @@ public class ImageController {
     }
 
     @PostMapping("/api/v1/images")
+    @io.swagger.v3.oas.annotations.Operation(summary = "이미지 여러 장 업로드", description = "multipart의 images 필드를 반복하여 여러 파일을 전송합니다. 반환된 URL을 게시글에 사용합니다.")
     public ResponseEntity<ImagesSaveResponse> saveApplicationImages(
             @RequestParam List<MultipartFile> images,
             @UserId Long userId

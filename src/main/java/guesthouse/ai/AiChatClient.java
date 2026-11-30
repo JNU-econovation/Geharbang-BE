@@ -20,6 +20,9 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.Duration;
 import java.util.Map;
 
+/**
+ * AI 채팅 처리에 사용하는 AiChatClient.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

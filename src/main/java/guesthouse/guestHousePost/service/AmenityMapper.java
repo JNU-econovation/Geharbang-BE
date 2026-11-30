@@ -5,6 +5,9 @@ import lombok.experimental.UtilityClass;
 
 import java.util.List;
 
+/**
+ * 편의시설 데이터를 다른 계층의 입력·응답 형태로 변환한다.
+ */
 @UtilityClass
 public class AmenityMapper {
 

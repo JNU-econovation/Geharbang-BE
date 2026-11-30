@@ -17,6 +17,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+/**
+ * 사장님 인증 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RequiredArgsConstructor
 @RestController
 public class CertificateController {
@@ -24,6 +27,7 @@ public class CertificateController {
     private final CertificateService certificateService;
 
     @PostMapping("/api/v1/certificate/owner")
+    @io.swagger.v3.oas.annotations.Operation(summary = "사장님 인증 신청")
     public ResponseEntity<Void> submitCertificate(@Valid @RequestBody SubmitCertificateRequest request, @UserId Long userId) {
         certificateService.submitCertificate(request, userId);
         return ResponseEntity.ok().build();
@@ -31,6 +35,7 @@ public class CertificateController {
 
 
     @PostMapping("/api/v1/certificate/file-upload")
+    @io.swagger.v3.oas.annotations.Operation(summary = "인증 서류 업로드", description = "multipart의 file·fileType·fileName을 전송합니다. jpeg·jpg·pdf·png를 허용하며, 반환된 fileUrl로 인증 신청을 제출합니다.")
     public ResponseEntity<FileUploadedResponse> uploadFile(
             @RequestParam MultipartFile file,
             @RequestPart("fileType") String fileType,
@@ -42,6 +47,7 @@ public class CertificateController {
     }
 
     @PostMapping("/api/v1/certificate/{certificateId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "사장님 인증 심사")
     public ResponseEntity<Void> decideCertificate(
             @UserId Long userId,
             @PathVariable Long certificateId,
@@ -52,6 +58,7 @@ public class CertificateController {
     }
 
     @GetMapping("/api/v1/certificate")
+    @io.swagger.v3.oas.annotations.Operation(summary = "인증 신청 목록 조회")
     public ResponseEntity<SubmittedCertificatesResponse> getCertificateList(
             @UserId Long userId
     ) {
@@ -60,6 +67,7 @@ public class CertificateController {
     }
       
     @GetMapping("/api/v1/certificate/{certificateId}")
+    @io.swagger.v3.oas.annotations.Operation(summary = "상세 정보 조회")
     public ResponseEntity<CertificateDetailsResponse> getDetails(
             @UserId Long userId,
             @PathVariable Long certificateId

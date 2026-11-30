@@ -2,6 +2,9 @@ package guesthouse.common.exception;
 
 import lombok.Getter;
 
+/**
+ * 서버 공통 응답으로 내려줄 값을 묶는다.
+ */
 @Getter
 public class ErrorResponse {
 

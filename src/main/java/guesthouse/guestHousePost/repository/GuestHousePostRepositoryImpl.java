@@ -21,6 +21,9 @@ import static guesthouse.guestHousePost.domain.model.QParty.party;
 import static guesthouse.guestHousePost.domain.model.QRoom.room;
 import static guesthouse.wish.domain.model.QWish.wish;
 
+/**
+ * 숙소 게시글 데이터를 조회하고 저장한다. 쿼리별 조건은 아래 메서드 선언을 참고한다.
+ */
 @RequiredArgsConstructor
 public class GuestHousePostRepositoryImpl implements GuestHousePostCustomRepository {
 

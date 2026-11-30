@@ -8,6 +8,9 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+/**
+ * 인증 제공자와 socialId를 게하르방 회원 ID에 연결한다. Apple refresh token은 암호문으로만 저장하며 provider와 socialId 조합은 유일해야 한다.
+ */
 @Entity
 @Table(name = "oauth2account", uniqueConstraints = @UniqueConstraint(
         name = "uk_oauth2_account_provider_social_id",

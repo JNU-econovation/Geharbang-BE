@@ -8,6 +8,9 @@ import lombok.*;
 
 import java.time.LocalTime;
 
+/**
+ * 공고 업무 데이터를 저장하는 엔티티. 식별자와 저장 컬럼은 아래 매핑에 정의되어 있다.
+ */
 @Builder
 @Getter
 @Entity

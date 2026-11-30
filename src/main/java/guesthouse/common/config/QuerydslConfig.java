@@ -6,6 +6,9 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * 서버 공통 처리에 사용하는 QuerydslConfig.
+ */
 @Configuration
 public class QuerydslConfig {
 

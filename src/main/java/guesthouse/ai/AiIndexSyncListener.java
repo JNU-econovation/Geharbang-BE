@@ -10,6 +10,9 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
+/**
+ * AI 처리에 사용하는 AiIndexSyncListener.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor

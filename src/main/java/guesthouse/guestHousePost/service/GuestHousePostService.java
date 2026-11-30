@@ -36,6 +36,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 숙소 게시글의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class GuestHousePostService {

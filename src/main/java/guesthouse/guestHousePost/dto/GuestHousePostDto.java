@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/**
+ * 숙소 게시글 조회·전달에 필요한 값을 묶는다.
+ */
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor

@@ -11,6 +11,9 @@ import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * 회원 한 명의 현재 지원서를 저장한다. 이름·연락처 등 개인 정보는 User에 두고, 근무 가능일·자기소개·스타일을 이 엔티티에서 관리한다.
+ */
 @Entity
 @Getter
 @Builder

@@ -17,6 +17,9 @@ import java.time.Duration;
 import java.util.List;
 import java.util.stream.IntStream;
 
+/**
+ * 알림의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

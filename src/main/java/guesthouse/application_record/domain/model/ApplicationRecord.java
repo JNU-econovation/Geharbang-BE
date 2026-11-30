@@ -9,6 +9,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 
+/**
+ * 지원 시점의 지원서와 공고 정보를 스냅샷으로 보관한다. 이후 원본 지원서를 수정해도 이미 제출한 내용은 유지된다.
+ */
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

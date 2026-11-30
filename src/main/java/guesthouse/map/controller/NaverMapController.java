@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * 지도 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RestController
 @RequestMapping("/api/v1/maps")
 @RequiredArgsConstructor

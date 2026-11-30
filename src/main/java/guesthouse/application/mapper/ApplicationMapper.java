@@ -13,6 +13,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * 지원서 데이터를 다른 계층의 입력·응답 형태로 변환한다.
+ */
 @UtilityClass
 public class ApplicationMapper {
     public static Application toEntity(ApplicationSaveRequest request, User user) {

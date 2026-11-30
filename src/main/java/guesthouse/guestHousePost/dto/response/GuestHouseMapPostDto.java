@@ -5,6 +5,9 @@ import guesthouse.guestHousePost.domain.vo.Contact;
 
 import java.util.List;
 
+/**
+ * 숙소 조회·전달에 필요한 값을 묶는다.
+ */
 public record GuestHouseMapPostDto(
         Long id,
         String guestHouseName,

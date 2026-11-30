@@ -12,6 +12,9 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.util.UriComponentsBuilder;
 
+/**
+ * 카카오의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @RequiredArgsConstructor
 @Service
 public class KaKaoOAuth2Service {

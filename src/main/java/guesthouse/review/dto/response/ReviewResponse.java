@@ -8,6 +8,9 @@ import lombok.Builder;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 리뷰 응답으로 내려줄 값을 묶는다.
+ */
 @Builder
 public record ReviewResponse(
         Long id,

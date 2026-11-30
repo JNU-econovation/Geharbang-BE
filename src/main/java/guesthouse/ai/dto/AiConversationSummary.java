@@ -4,6 +4,9 @@ import guesthouse.ai.domain.AiConversation;
 
 import java.time.LocalDateTime;
 
+/**
+ * AI 대화 조회·전달에 필요한 값을 묶는다.
+ */
 public record AiConversationSummary(
         String sessionId,
         String title,

@@ -1,5 +1,14 @@
 # Geharbang-BE
 
+## API·소스 문서
+
+- [Swagger 사용법과 실제 호출 예시](docs/API_GUIDE.md)
+- [운영 Java 파일별 역할·진입점 색인](docs/SOURCE_REFERENCE.md)
+- [ERD·전체 구조·탈퇴 처리 흐름](docs/DATA_AND_ARCHITECTURE.md)
+- [전체 엔티티 필드 목록](docs/ENTITY_REFERENCE.md)
+- 실행 후 Swagger UI: `/swagger-ui/index.html`, OpenAPI JSON: `/v3/api-docs`
+- 인증 필수·선택 여부와 내부 AI 키 요구사항은 각 API 설명을 따른다.
+
 게하르방 서비스의 Spring Boot API 서버다. 게스트하우스·스텝 공고·지원·리뷰·
 채팅 기능과 함께 RAG 서버를 연결하는 AI 채팅 게이트웨이를 제공한다.
 

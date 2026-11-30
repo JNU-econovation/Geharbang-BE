@@ -11,6 +11,9 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+/**
+ * 리뷰 분석 캐시 처리에 사용하는 ReviewAnalysisCache.
+ */
 @Getter
 @Entity
 @Table(name = "review_analysis_cache")

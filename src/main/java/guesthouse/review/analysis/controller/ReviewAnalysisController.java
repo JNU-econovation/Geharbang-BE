@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * 리뷰 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @RestController
 @RequiredArgsConstructor
 @Tag(name = "Review Analysis", description = "리뷰 AI 분석 API")

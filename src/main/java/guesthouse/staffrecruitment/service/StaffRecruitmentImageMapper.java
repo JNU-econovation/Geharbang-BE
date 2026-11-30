@@ -7,6 +7,9 @@ import guesthouse.staffrecruitment.dto.request.StaffRecruitmentCreateRequest;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 스텝 공고 데이터를 다른 계층의 입력·응답 형태로 변환한다.
+ */
 public final class StaffRecruitmentImageMapper {
 
     private StaffRecruitmentImageMapper() {

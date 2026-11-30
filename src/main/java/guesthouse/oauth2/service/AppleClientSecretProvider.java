@@ -15,6 +15,9 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.Date;
 
+/**
+ * Apple .p8 키로 수명이 짧은 ES256 client secret을 만든다. 키는 설정 문자열 또는 파일에서 읽으며 로그인 응답에 노출하지 않는다.
+ */
 @Component
 public class AppleClientSecretProvider {
 

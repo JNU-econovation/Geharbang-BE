@@ -2,6 +2,9 @@ package guesthouse.certificate.exception;
 
 import guesthouse.common.exception.ErrorCode;
 
+/**
+ * 사장님 인증 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 public enum CertificateErrorCode implements ErrorCode {
 
     FILE_TYPE_NOT_SUPPORTED("파일타입을 확인해주세요"),

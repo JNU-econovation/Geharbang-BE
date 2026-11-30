@@ -5,6 +5,9 @@ import guesthouse.staffrecruitment.domain.model.StaffRecruitment;
 
 import java.util.List;
 
+/**
+ * 스텝 공고 조회·전달에 필요한 값을 묶는다.
+ */
 public record StaffRecruitmentMapPostDto(
         Long id,
         String title,

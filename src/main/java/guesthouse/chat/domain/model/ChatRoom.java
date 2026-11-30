@@ -14,6 +14,9 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 대화 참여자 두 명과 연결된 숙소·공고·지원 내역을 저장한다. 최근 메시지와 읽음 처리는 메시지 전체 이력과 별도로 관리한다.
+ */
 @Getter
 @Entity
 @Table(name = "chat_room")

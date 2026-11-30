@@ -12,6 +12,9 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+/**
+ * 저장된 AI 대화의 질문·답변과 이미지 URL을 보관한다. conversationId는 AiConversation의 식별자를 가리킨다.
+ */
 @Getter
 @Entity
 @Table(name = "ai_conversation_message")

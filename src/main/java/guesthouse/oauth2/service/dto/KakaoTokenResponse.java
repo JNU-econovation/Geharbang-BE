@@ -2,6 +2,9 @@ package guesthouse.oauth2.service.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+/**
+ * 카카오 응답으로 내려줄 값을 묶는다.
+ */
 public record KakaoTokenResponse(
         @JsonProperty("token_type")
         String tokenType,

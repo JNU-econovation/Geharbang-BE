@@ -18,6 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * 회원의 조회·변경을 처리하고 필요한 저장소와 외부 기능을 호출한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class UserService {

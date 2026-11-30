@@ -5,6 +5,9 @@ import guesthouse.guestHousePost.domain.model.GuestHousePost;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 숙소 게시글 조회·전달에 필요한 값을 묶는다.
+ */
 public record OwnerGuestHousePostDto(
         Long id,
         String guestHouseName,

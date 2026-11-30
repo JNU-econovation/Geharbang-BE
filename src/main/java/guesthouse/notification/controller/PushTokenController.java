@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * 푸시 토큰 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @Tag(name = "Push Token", description = "푸시 토큰 API")
 @RestController
 @RequiredArgsConstructor

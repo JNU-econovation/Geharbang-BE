@@ -10,6 +10,9 @@ import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDate;
 
+/**
+ * 스텝 모집 조건과 공고 소유자, 공개 상태를 저장한다. 업무·질문·이미지는 공고 ID를 통해 각각 조회한다.
+ */
 @Builder
 @Getter
 @Entity

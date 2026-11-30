@@ -12,6 +12,9 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * 스텝 공고 요청에 전달할 값을 묶는다.
+ */
 public record StaffRecruitmentCreateRequest(
 
         @NotBlank

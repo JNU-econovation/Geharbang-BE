@@ -10,6 +10,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * 알림 수신 설정 API의 입력을 받고 처리 결과를 HTTP 응답으로 반환한다.
+ */
 @Tag(name = "NotificationSetting", description = "알림 설정 API")
 @RestController
 @RequiredArgsConstructor

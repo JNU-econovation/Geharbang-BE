@@ -11,6 +11,9 @@ import org.locationtech.jts.geom.Point;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * 스텝 공고 조회·전달에 필요한 값을 묶는다.
+ */
 @Builder
 public record StaffRecruitmentDetailsDTO(
         List<String> representativeImages,

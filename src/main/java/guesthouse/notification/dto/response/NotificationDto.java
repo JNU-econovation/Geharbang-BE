@@ -6,6 +6,9 @@ import guesthouse.notification.domain.vo.NotificationType;
 
 import java.time.LocalDateTime;
 
+/**
+ * 알림 조회·전달에 필요한 값을 묶는다.
+ */
 public record NotificationDto(
         Long id,
         NotificationType type,

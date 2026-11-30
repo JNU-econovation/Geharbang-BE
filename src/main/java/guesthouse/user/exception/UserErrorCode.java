@@ -2,6 +2,9 @@ package guesthouse.user.exception;
 
 import guesthouse.common.exception.ErrorCode;
 
+/**
+ * 회원 처리 중 발생하는 실패를 오류 코드와 응답 상태로 구분한다.
+ */
 public enum UserErrorCode implements ErrorCode {
     NOT_FOUND("유저 정보를 찾을수 없습니다.", 404),
     INVALID_GENDER("유효하지 않는 성별입니다."),

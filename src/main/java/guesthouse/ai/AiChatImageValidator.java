@@ -4,6 +4,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;
 
+/**
+ * AI 이미지 요청의 실제 파일 시그니처와 선언된 MIME 유형의 일치 여부를 검사한다.
+ * <p>JPEG·PNG·WebP·HEIC/HEIF 형식 판별을 담당하며 크기·필수값 검사는 컨트롤러가 수행한다.
+ * 확장자나 사용자 제공 Content-Type만으로 허용하지 않는다.</p>
+ */
 final class AiChatImageValidator {
 
     private static final byte[] PNG_SIGNATURE = {

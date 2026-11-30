@@ -10,6 +10,9 @@ import lombok.Builder;
 import java.time.LocalDate;
 import java.util.Set;
 
+/**
+ * 지원서 응답으로 내려줄 값을 묶는다.
+ */
 @Builder
 public record MyApplicationResponse(
         String name,

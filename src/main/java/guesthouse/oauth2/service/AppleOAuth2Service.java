@@ -28,6 +28,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Apple ID token의 서명·발급자·대상 앱·nonce를 검증한다. 인증 코드를 교환하거나 탈퇴 시 refresh token을 철회할 때 Apple API를 호출한다.
+ */
 @Service
 @RequiredArgsConstructor
 public class AppleOAuth2Service {

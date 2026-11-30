@@ -10,6 +10,9 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 
+/**
+ * 숙소 또는 스텝 공고에 작성한 별점과 본문을 저장한다. 삭제 여부와 대상 구분은 조회·집계 조건에서 함께 확인해야 한다.
+ */
 @Getter
 @Entity
 @Table(indexes = {

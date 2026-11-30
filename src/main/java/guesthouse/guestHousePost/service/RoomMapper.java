@@ -4,6 +4,9 @@ import guesthouse.guestHousePost.domain.model.Room;
 import guesthouse.guestHousePost.dto.request.GuestHouseCreateRequest;
 import lombok.experimental.UtilityClass;
 
+/**
+ * 객실 데이터를 다른 계층의 입력·응답 형태로 변환한다.
+ */
 @UtilityClass
 public class RoomMapper {
 

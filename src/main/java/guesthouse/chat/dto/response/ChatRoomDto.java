@@ -4,6 +4,9 @@ import guesthouse.chat.domain.model.ChatRoom;
 
 import java.time.LocalDateTime;
 
+/**
+ * 채팅방 조회·전달에 필요한 값을 묶는다.
+ */
 public record ChatRoomDto(
         Long id,
         Long applicationRecordId,
