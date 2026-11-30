@@ -2,6 +2,10 @@
 
 ## API·소스 문서
 
+- [현재 백엔드 구조](ARCHITECTURE.md), [전체 시스템 연결](docs/SYSTEM_OVERVIEW.md)
+- [Apple 로그인·탈퇴 상태](docs/APPLE_LOGIN.md), [남은 작업](docs/ROADMAP.md)
+- [학습 안내](STUDY_GUIDE.md), [과거 기록](archive/README.md)
+
 - [Swagger 사용법과 실제 호출 예시](docs/API_GUIDE.md)
 - [운영 Java 파일별 역할·진입점 색인](docs/SOURCE_REFERENCE.md)
 - [ERD·전체 구조·탈퇴 처리 흐름](docs/DATA_AND_ARCHITECTURE.md)
