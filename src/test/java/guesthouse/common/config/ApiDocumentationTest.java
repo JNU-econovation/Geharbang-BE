@@ -22,6 +22,7 @@ class ApiDocumentationTest {
         JsonNode api = mapper.readTree(mvc.perform(get("/v3/api-docs")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString());
         JsonNode paths = api.path("paths");
+        assertThat(api.path("servers").get(0).path("url").asText()).isEqualTo("/");
         var chat = paths.path("/api/v1/ai/chat").path("post");
         assertThat(chat.path("summary").asText()).isEqualTo("AI 텍스트 질문");
         assertThat(chat.path("security").size()).isEqualTo(2);

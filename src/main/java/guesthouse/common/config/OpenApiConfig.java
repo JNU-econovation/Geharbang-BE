@@ -26,6 +26,8 @@ public class OpenApiConfig {
                         .bearerFormat("JWT"));
 
         return new OpenAPI()
+                .servers(java.util.List.of(new io.swagger.v3.oas.models.servers.Server()
+                        .url("/").description("Swagger와 같은 도메인")))
                 .info(new Info()
                         .title("Geharbang API 명세서")
                         .version("v1.0.0")
