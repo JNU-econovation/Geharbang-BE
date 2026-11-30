@@ -60,7 +60,8 @@ public class CertificateService {
             throw new CertificateException(CertificateErrorCode.FILE_TYPE_NOT_SUPPORTED);
         }
 
-        String prefix = UUID.randomUUID().toString().substring(0, 8);
+        String prefix = userId + "_" + UUID.randomUUID().toString().substring(0, 8) + "_";
+        fileName = Paths.get(fileName).getFileName().toString();
         String filePath = DIR_PATH + prefix + fileName;
         String dbFilePath = URL_PREFIX + prefix + fileName;
         try {

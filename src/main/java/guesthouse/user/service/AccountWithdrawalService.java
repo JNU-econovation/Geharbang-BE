@@ -26,6 +26,7 @@ public class AccountWithdrawalService {
     private final GuestHousePostService guestHouses;
     private final StaffRecruitmentService recruitments;
     private final ReviewService reviews;
+    private final WithdrawalFileCleanup fileCleanup;
 
     @Transactional
     public void withdraw(Long userId) {
@@ -40,6 +41,7 @@ public class AccountWithdrawalService {
                 apple.revoke(cipher.decrypt(account.getAppleRefreshToken()));
             }
         }
+        fileCleanup.enqueue(userId);
         ids("select r.id from Review r where r.userId = :uid", userId)
                 .forEach(id -> reviews.delete(id, userId));
         ids("select s.id from StaffRecruitment s where s.ownerId = :uid", userId)
