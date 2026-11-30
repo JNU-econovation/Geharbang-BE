@@ -26,6 +26,11 @@ class ApiDocumentationTest {
         var chat = paths.path("/api/v1/ai/chat").path("post");
         assertThat(chat.path("summary").asText()).isEqualTo("AI 텍스트 질문");
         assertThat(chat.path("security").size()).isEqualTo(2);
+        for (String path : java.util.List.of("/api/v1/ai/chat", "/api/v1/ai/chat/image")) {
+            var responses = paths.path(path).path("post").path("responses");
+            assertThat(responses.has("200")).isTrue();
+            assertThat(responses.path("503").path("description").asText()).contains("AI_BUSY", "Retry-After");
+        }
         assertThat(chat.path("requestBody").path("content").path("application/json").path("example").path("message").asText()).contains("추천");
         var withdraw = paths.path("/api/v1/user").path("delete");
         assertThat(withdraw.path("responses").has("204")).isTrue();

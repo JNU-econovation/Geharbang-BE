@@ -56,6 +56,8 @@ public class AiChatController {
     }
 
     @PostMapping("/chat")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "AI 답변", content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = AiChatResponse.class)))
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "추론 대기 5초 초과 시 AI_BUSY와 Retry-After: 5 반환. 일반 연결 오류는 자동 재시도하지 않습니다.", content = @io.swagger.v3.oas.annotations.media.Content(schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = AiChatExceptionHandler.BusyResponse.class)))
     @io.swagger.v3.oas.annotations.Operation(summary = "AI 텍스트 질문", description = "예: 애월에서 1박 3만원 이하인 조용한 숙소 추천해줘. 첫 질문은 sessionId를 생략하고 후속 질문에는 이전 응답의 sessionId를 전달합니다. 로그인 대화만 DB에 저장합니다.")
     public ResponseEntity<AiChatResponse> chat(
             @UserId(required = false) Long userId,
@@ -65,6 +67,8 @@ public class AiChatController {
     }
 
     @PostMapping(value = "/chat/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "이미지 질문의 AI 답변", content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = AiChatResponse.class)))
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "503", description = "추론 대기 5초 초과 시 AI_BUSY와 Retry-After: 5 반환. 혼잡으로 거절된 이미지는 저장하지 않습니다.", content = @io.swagger.v3.oas.annotations.media.Content(schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = AiChatExceptionHandler.BusyResponse.class)))
     @io.swagger.v3.oas.annotations.Operation(summary = "AI 이미지 질문", description = "multipart/form-data로 image와 message를 전송합니다. 이미지 최대 5MB, JPEG·PNG·WebP·HEIC/HEIF를 허용하며 MIME과 파일 내용을 검사합니다.")
     public ResponseEntity<AiChatResponse> chatWithImage(
             @UserId(required = false) Long userId,

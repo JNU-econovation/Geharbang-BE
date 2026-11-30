@@ -68,7 +68,22 @@ curl 'https://geharbang.org/api/v1/ai/chat' \
 `GET /api/v1/ai/conversations/{sessionId}`로 본인 대화를 복원한다.
 `DELETE /api/v1/ai/conversations/{sessionId}`는 DB 대화 삭제이며 RAG 메모리 초기화와 구분한다.
 
+AI 채팅은 추론 대기 5초를 초과하면 `503`, `Retry-After: 5`와 함께 다음 본문을 반환한다.
+텍스트·이미지 질문 모두 같은 형식이며, 이 경우 대화와 업로드 파일을 저장하지 않는다.
+
+```json
+{
+  "errorCode": "AI_BUSY",
+  "errorMessage": "AI 요청이 많아 잠시 기다려 주세요. 잠시 후 다시 시도할 수 있어요.",
+  "retryAfterSeconds": 5
+}
+```
+
+앱은 `AI_BUSY`에만 5초와 짧은 무작위 지연 후 한 번 재시도한다.
+타임아웃·일반 503은 처리 여부를 알 수 없으므로 자동 재전송하지 않는다.
+
 ## 이미지 업로드
+
 
 ```bash
 curl 'https://geharbang.org/api/v1/application/images' \

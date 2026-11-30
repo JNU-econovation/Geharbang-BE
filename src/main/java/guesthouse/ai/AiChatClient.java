@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.reactive.function.BodyInserters;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Duration;
@@ -120,13 +121,31 @@ public class AiChatClient {
                 throw new IllegalStateException("AI server returned an empty response");
             }
             return response;
+        } catch (WebClientResponseException error) {
+            if (error.getStatusCode().value() == 503 && isBusyResponse(error)) {
+                throw new AiBusyException();
+            }
+            throw unavailable(error);
         } catch (RuntimeException error) {
-            log.warn("Failed to communicate with Geharbang AI server", error);
-            throw new ResponseStatusException(
-                    HttpStatus.SERVICE_UNAVAILABLE,
-                    "AI 챗봇 서버에 일시적으로 연결할 수 없습니다."
-            );
+            throw unavailable(error);
         }
+    }
+
+    private boolean isBusyResponse(WebClientResponseException error) {
+        try {
+            var body = objectMapper.readTree(error.getResponseBodyAsString());
+            return body != null && "AI_BUSY".equals(body.path("detail").path("code").asText());
+        } catch (JsonProcessingException ignored) {
+            return false;
+        }
+    }
+
+    private ResponseStatusException unavailable(RuntimeException error) {
+        log.warn("Failed to communicate with Geharbang AI server", error);
+        return new ResponseStatusException(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "AI 챗봇 서버에 일시적으로 연결할 수 없습니다."
+        );
     }
 
     @FunctionalInterface

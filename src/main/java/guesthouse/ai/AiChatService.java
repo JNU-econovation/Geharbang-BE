@@ -62,11 +62,10 @@ public class AiChatService {
             );
         }
 
-        String imageUrl = imageService.saveImage(image, userId);
         return executeChat(
                 userId,
                 request,
-                imageUrl,
+                image,
                 gatewayRequest -> aiChatClient.chatWithImage(gatewayRequest, image)
         );
     }
@@ -74,7 +73,7 @@ public class AiChatService {
     private AiChatResponse executeChat(
             Long userId,
             AiChatRequest request,
-            String imageUrl,
+            MultipartFile image,
             GatewayCall gatewayCall
     ) {
         if (userId == null) {
@@ -107,6 +106,8 @@ public class AiChatService {
                 truncate(aiResponse.answer(), PREVIEW_MAX_LENGTH),
                 writeContext(aiResponse.context())
         );
+        // 혼잡으로 거절된 요청은 파일을 남기지 않는다. 재시도 성공 후 한 번만 저장한다.
+        String imageUrl = image == null ? null : imageService.saveImage(image, userId);
         conversation = conversationRepository.save(conversation);
 
         messageRepository.saveAll(List.of(

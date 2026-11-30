@@ -30,6 +30,15 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class AiChatServiceTest {
 
+    @Test
+    void busyImageRequestDoesNotSaveUploadOrConversation() {
+        var image = new MockMultipartFile("image", "test.jpg", "image/jpeg", new byte[]{1});
+        when(aiChatClient.chatWithImage(any(), any())).thenThrow(new AiBusyException());
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> aiChatService.chatWithImage(
+                7L, new AiChatRequest("이미지 질문", null), image)).isInstanceOf(AiBusyException.class);
+        org.mockito.Mockito.verifyNoInteractions(imageService, messageRepository, conversationRepository);
+    }
+
     @Mock
     private AiChatClient aiChatClient;
 
