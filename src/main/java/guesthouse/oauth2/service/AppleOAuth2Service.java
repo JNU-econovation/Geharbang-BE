@@ -45,6 +45,21 @@ public class AppleOAuth2Service {
     @Value("${oauth2.apple.client-id:}")
     private String clientId;
 
+    public void revoke(String refreshToken) {
+        MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
+        form.add("client_id", clientId);
+        form.add("client_secret", clientSecretProvider.create());
+        form.add("token", refreshToken);
+        form.add("token_type_hint", "refresh_token");
+        try {
+            webClientBuilder.build().post().uri("https://appleid.apple.com/auth/revoke")
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED).bodyValue(form)
+                    .retrieve().toBodilessEntity().block(java.time.Duration.ofSeconds(15));
+        } catch (Exception e) {
+            throw new AuthenticationException(AuthErrorCode.APPLE_TOKEN_REVOCATION_FAILED);
+        }
+    }
+
     public String verifyAndGetSubject(String identityToken, String rawNonce) {
         if (identityToken == null || identityToken.isBlank() || rawNonce == null || rawNonce.isBlank()) {
             throw new AuthenticationException(AuthErrorCode.APPLE_LOGIN_INVALID_REQUEST);

@@ -16,6 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
     private final UserService userService;
+    private final guesthouse.user.service.AccountWithdrawalService withdrawalService;
+
+    @org.springframework.web.bind.annotation.DeleteMapping
+    public ResponseEntity<Void> withdraw(@UserId Long userId) {
+        withdrawalService.withdraw(userId);
+        return ResponseEntity.noContent().build();
+    }
 
     @GetMapping("/profile")
     public ResponseEntity<ProfileResponse> getProfile(

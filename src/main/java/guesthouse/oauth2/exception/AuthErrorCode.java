@@ -15,7 +15,9 @@ public enum AuthErrorCode implements ErrorCode {
     APPLE_NONCE_MISMATCH("Apple 로그인 요청의 nonce가 일치하지 않습니다."),
     APPLE_TOKEN_EXCHANGE_FAILED("Apple 인증 코드 교환에 실패했습니다."),
     APPLE_CONFIGURATION_MISSING("Apple 로그인 서버 설정이 완료되지 않았습니다.", 503),
-    APPLE_PUBLIC_KEY_UNAVAILABLE("Apple 공개키를 가져올 수 없습니다.", 503);
+    APPLE_PUBLIC_KEY_UNAVAILABLE("Apple 공개키를 가져올 수 없습니다.", 503),
+    APPLE_TOKEN_REVOCATION_FAILED("Apple 연결 해제에 실패했습니다. 잠시 후 다시 시도해 주세요.", 503),
+    APPLE_REAUTHENTICATION_REQUIRED("Apple로 다시 로그인한 후 회원 탈퇴를 진행해 주세요.", 409);
 
     private final String message;
     private final int statusCode;

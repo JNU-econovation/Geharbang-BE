@@ -54,3 +54,12 @@ src/main/resources/db/manual/20260722_create_ai_conversation_history.sql
 ```
 
 상세 구조와 전체 API는 `ARCHITECTURE.md`를 참고한다.
+
+## Apple 로그인과 회원 탈퇴
+
+- `APPLE_TOKEN_ENCRYPTION_KEY`: Base64로 인코딩한 임의의 32바이트 AES 키를 운영 비밀 저장소에 등록한다. Apple `.p8` 키와 별개이며, 기존 토큰 복호화를 위해 안정적으로 보관한다.
+- 운영 DB에 `src/main/resources/db/manual/20261130_apple_refresh_token.sql`을 한 번 적용한다. 이미 자동 스키마 갱신으로 컬럼이 생성됐다면 중복 실행하지 않는다.
+- Apple 로그인 시 refresh token을 AES-256-GCM으로 암호화해 저장한다. 키 설정이 없으면 Apple 로그인은 실패하며 평문으로 저장하지 않는다.
+- 인증된 `DELETE /api/v1/user`는 본인 계정만 탈퇴시킨다. Apple 계정은 `/auth/revoke` 성공 후 계정과 DB의 숙소·공고·리뷰·지원서·채팅·AI 대화·알림 정보를 삭제한다. 실패하면 계정을 보존한다.
+- 토큰 저장 이전의 Apple 계정은 Apple로 다시 로그인한 뒤 탈퇴해야 한다.
+- 파일 볼륨의 기존 업로드 파일과 백업의 보존·삭제는 별도 운영 정리가 필요하다. 실계정 삭제 검증은 테스트 계정으로 수행한다.

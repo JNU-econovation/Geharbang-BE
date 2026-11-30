@@ -85,7 +85,7 @@ public class Oauth2Controller {
             throw new AuthenticationException(AuthErrorCode.APPLE_TOKEN_INVALID);
         }
 
-        LoginInfo loginInfo = authService.loginWithProvider(subject, Provider.APPLE);
+        LoginInfo loginInfo = authService.loginWithApple(subject, tokenResponse.refreshToken());
         return ResponseEntity.ok(OauthLoginResponse.from(loginInfo));
     }
 

@@ -18,6 +18,20 @@ public class AuthService {
     private final TokenProcessor tokenProcessor;
     private final UserRepository userRepository;
     private final Oauth2AccountRepository oauth2AccountRepository;
+    private final AppleTokenCipher appleTokenCipher;
+
+    @Transactional
+    public LoginInfo loginWithApple(String socialId, String refreshToken) {
+        if (refreshToken == null || refreshToken.isBlank()) {
+            throw new guesthouse.oauth2.exception.AuthenticationException(
+                    guesthouse.oauth2.exception.AuthErrorCode.APPLE_TOKEN_EXCHANGE_FAILED);
+        }
+        String encrypted = appleTokenCipher.encrypt(refreshToken);
+        LoginInfo login = loginWithProvider(socialId, Provider.APPLE);
+        oauth2AccountRepository.findBySocialId(socialId, Provider.APPLE).orElseThrow()
+                .updateAppleRefreshToken(encrypted);
+        return login;
+    }
 
     @Transactional
     public LoginInfo loginWithProvider(String socialId, Provider provider) {

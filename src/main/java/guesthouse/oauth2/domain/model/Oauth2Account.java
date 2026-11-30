@@ -31,6 +31,13 @@ public class Oauth2Account extends TimeEntity {
     @Column(name = "social_id", nullable = false)
     private String socialId;
 
+    @Column(columnDefinition = "TEXT")
+    private String appleRefreshToken;
+
+    public void updateAppleRefreshToken(String encryptedToken) {
+        this.appleRefreshToken = encryptedToken;
+    }
+
     @Builder
     public Oauth2Account(Long userId, Provider provider, String socialId) {
         this.userId = userId;
