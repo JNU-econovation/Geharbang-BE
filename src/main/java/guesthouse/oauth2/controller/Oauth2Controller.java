@@ -1,8 +1,13 @@
 package guesthouse.oauth2.controller;
 
 import guesthouse.oauth2.domain.vo.Provider;
+import guesthouse.oauth2.dto.request.AppleLoginRequest;
 import guesthouse.oauth2.dto.response.GoogleLoginUriResponse;
 import guesthouse.oauth2.dto.response.KaKaoLoginUriResponse;
+import guesthouse.oauth2.dto.response.OauthLoginResponse;
+import guesthouse.oauth2.exception.AuthErrorCode;
+import guesthouse.oauth2.exception.AuthenticationException;
+import guesthouse.oauth2.service.AppleOAuth2Service;
 import guesthouse.oauth2.service.AuthService;
 import guesthouse.oauth2.service.GoogleOAuth2Service;
 import guesthouse.oauth2.service.KaKaoOAuth2Service;
@@ -13,6 +18,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,6 +30,7 @@ public class Oauth2Controller {
     private final AuthService authService;
     private final KaKaoOAuth2Service kaKaoOAuth2Service;
     private final GoogleOAuth2Service googleOAuth2Service;
+    private final AppleOAuth2Service appleOAuth2Service;
 
     @Value("${oauth2.base-redirect-uri}")
     private String redirectBaseUri;
@@ -59,6 +67,26 @@ public class Oauth2Controller {
         return ResponseEntity.status(HttpStatus.FOUND)
                 .header(HttpHeaders.LOCATION, redirectUri)
                 .build();
+    }
+
+    @PostMapping("/api/v1/oauth/apple/login")
+    public ResponseEntity<OauthLoginResponse> loginWithApple(
+            @jakarta.validation.Valid @RequestBody AppleLoginRequest request
+    ) {
+        String subject = appleOAuth2Service.verifyAndGetSubject(
+                request.identityToken(),
+                request.rawNonce()
+        );
+        AppleTokenResponse tokenResponse = appleOAuth2Service.exchangeAuthorizationCode(
+                request.authorizationCode()
+        );
+        String exchangedSubject = appleOAuth2Service.verifyAndGetSubject(tokenResponse.idToken());
+        if (!subject.equals(exchangedSubject)) {
+            throw new AuthenticationException(AuthErrorCode.APPLE_TOKEN_INVALID);
+        }
+
+        LoginInfo loginInfo = authService.loginWithProvider(subject, Provider.APPLE);
+        return ResponseEntity.ok(OauthLoginResponse.from(loginInfo));
     }
 
 }

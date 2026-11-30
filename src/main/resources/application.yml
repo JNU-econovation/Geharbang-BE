@@ -20,6 +20,12 @@ oauth2:
     client-id: ${GOOGLE_CLIENT_ID}
     redirect-uri: ${GOOGLE_REDIRECT_URI}
     secret-key: ${GOOGLE_SECRET_KEY}
+  apple:
+    team-id: ${APPLE_TEAM_ID:}
+    key-id: ${APPLE_KEY_ID:}
+    client-id: ${APPLE_CLIENT_ID:com.econovation.geharbang}
+    private-key: ${APPLE_PRIVATE_KEY:}
+    private-key-path: ${APPLE_PRIVATE_KEY_PATH:}
   base-redirect-uri: ${BASE_REDIRECT_URI}
 
 

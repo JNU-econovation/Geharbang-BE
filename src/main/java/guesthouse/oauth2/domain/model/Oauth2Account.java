@@ -9,6 +9,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(name = "oauth2account", uniqueConstraints = @UniqueConstraint(
+        name = "uk_oauth2_account_provider_social_id",
+        columnNames = {"provider", "social_id"}
+))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Oauth2Account extends TimeEntity {
@@ -17,14 +21,14 @@ public class Oauth2Account extends TimeEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "user_id", nullable = false)
     private Long userId;
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Provider provider;
 
-    @Column(nullable = false)
+    @Column(name = "social_id", nullable = false)
     private String socialId;
 
     @Builder
